@@ -1,0 +1,1878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Budhaditya's Notebook — Builder. Shipper. Optimizer.</title>
+  <meta name="description" content="Budhaditya Sanyal — builder, shipper and optimizer. Game developer and GTM/growth practitioner. See projects, skills, and contact.">
+  <!-- Open Graph -->
+  <meta property="og:title" content="Budhaditya's Notebook — Builder. Shipper. Optimizer.">
+  <meta property="og:description" content="Game developer, B2B growth, and product builder. Check out projects and contact.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/og-image.png">
+  <meta property="og:url" content="https://example.com/">
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📝%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Reenie+Beanie&family=Patrick+Hand&family=Kalam:wght@300;400;700&family=Indie+Flower&family=Architects+Daughter&display=swap" rel="stylesheet">
+  <!-- Structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Budhaditya Sanyal",
+    "url": "https://example.com/",
+    "jobTitle": "Game Developer & Growth",
+    "sameAs": ["https://www.linkedin.com/in/budhaditya-sanyal-52ba1a244/"]
+  }
+  </script>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --paper: #fef9f3;
+      --paper-shadow: #f5ebe0;
+      --ink: #1a1208;
+      --ink-soft: #4a3f2f;
+      --ink-fade: #8a7a65;
+      --red-pen: #e63946;
+      --blue-pen: #457b9d;
+      --green-pen: #2d6a4f;
+      --yellow: #ffd60a;
+      --orange: #ff9500;
+      --purple: #9d4edd;
+      --pink: #ff006e;
+      --cyan: #06ffa5;
+      --rule-line: #c8bfb0;
+      --margin-red: #e76f51;
+      --shadow: rgba(0, 0, 0, 0.1);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Patrick Hand', 'Architects Daughter', cursive;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.65;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* NOTEBOOK PAPER EFFECT */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(
+          transparent,
+          transparent 30px,
+          var(--rule-line) 30px,
+          var(--rule-line) 31px
+        );
+      pointer-events: none;
+      opacity: 0.4;
+      z-index: 0;
+    }
+
+    /* RED MARGIN LINE */
+    body::after {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 90px;
+      width: 3px;
+      height: 100%;
+      background: var(--margin-red);
+      opacity: 0.6;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .page-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 3rem 3rem 7rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* STICKY HEADER */
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(254, 249, 243, 0.95);
+      backdrop-filter: blur(8px);
+      padding: 1.2rem 0;
+      border-bottom: 3px solid var(--ink);
+      box-shadow: 0 4px 20px var(--shadow);
+      z-index: 1000;
+      transform: rotate(-0.3deg);
+    }
+
+    header nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 3rem 0 7rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-direction: row;
+    }
+
+    /* NAV TOGGLE (mobile) */
+    .nav-toggle {
+      display: none;
+      background: var(--yellow);
+      border: 3px solid var(--ink);
+      padding: 0.4rem 0.6rem;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .logo {
+      font-family: 'Caveat', cursive;
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--ink);
+      position: relative;
+      transform: rotate(2deg);
+    }
+
+    .logo::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 100%;
+      height: 8px;
+      background: var(--yellow);
+      z-index: -1;
+      transform: rotate(-1deg);
+      opacity: 0.7;
+    }
+
+    .nav-menu {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    .nav-menu a {
+      font-family: 'Indie Flower', cursive;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+      position: relative;
+      padding: 5px 10px;
+      transition: all 0.2s;
+    }
+
+    .nav-menu a:hover {
+      color: var(--blue-pen);
+      transform: translateY(-2px) rotate(-1deg);
+    }
+
+    .nav-menu a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 3px;
+      background: var(--blue-pen);
+      transition: width 0.3s;
+    }
+
+    .nav-menu a:hover::after {
+      width: 100%;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      padding: 4rem 0 2rem;
+      position: relative;
+    }
+
+    .hero-label {
+      font-family: 'Reenie Beanie', cursive;
+      font-size: 1.6rem;
+      color: var(--ink-fade);
+      letter-spacing: 0.05em;
+      transform: rotate(-2deg);
+      display: inline-block;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-title {
+      font-family: 'Caveat', cursive;
+      font-size: clamp(3rem, 8vw, 5.5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+
+    .hero-title .name {
+      position: relative;
+      display: inline-block;
+    }
+
+    .hero-title .name::before {
+      content: '';
+      position: absolute;
+      bottom: 5px;
+      left: -8px;
+      right: -8px;
+      height: 55%;
+      background: var(--yellow);
+      z-index: -1;
+      transform: rotate(-1deg);
+      opacity: 0.85;
+    }
+
+    .hero-title .tagline {
+      position: relative;
+      display: inline-block;
+    }
+
+    .hero-title .tagline::before {
+      content: '';
+      position: absolute;
+      bottom: 5px;
+      left: -8px;
+      right: -8px;
+      height: 50%;
+      background: var(--cyan);
+      z-index: -1;
+      transform: rotate(0.8deg);
+      opacity: 0.6;
+    }
+
+    .hero-subtitle {
+      font-family: 'Patrick Hand', cursive;
+      font-size: 1.35rem;
+      color: var(--ink-soft);
+      margin-bottom: 2rem;
+      line-height: 1.7;
+      max-width: 680px;
+    }
+
+    .hero-bio {
+      font-size: 1.15rem;
+      line-height: 1.75;
+      color: var(--ink-soft);
+      max-width: 750px;
+      margin-bottom: 2.5rem;
+      padding: 1.5rem;
+      background: rgba(255, 214, 10, 0.08);
+      border-left: 4px solid var(--yellow);
+      border-radius: 4px;
+      position: relative;
+      transform: rotate(-0.5deg);
+    }
+
+    /* DOODLES */
+    .doodle {
+      position: absolute;
+      pointer-events: none;
+      opacity: 0.85;
+    }
+
+    .doodle-arrow-1 {
+      top: 15%;
+      right: 10%;
+      width: 120px;
+      height: 80px;
+    }
+
+    .doodle-star-1 {
+      top: 25%;
+      left: 5%;
+      width: 60px;
+      height: 60px;
+    }
+
+    .doodle-underline {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -8px;
+      height: 4px;
+      background: var(--red-pen);
+      transform: scaleX(1.05) rotate(-0.5deg);
+      opacity: 0.7;
+    }
+
+    /* SCRIBBLE NOTES */
+    .scribble-note {
+      position: absolute;
+      font-family: 'Reenie Beanie', cursive;
+      font-size: 1.4rem;
+      color: var(--blue-pen);
+      transform: rotate(-8deg);
+      padding: 8px 12px;
+      border: 2px dashed var(--blue-pen);
+      background: rgba(69, 123, 157, 0.05);
+      border-radius: 8px;
+    }
+
+    .note-1 {
+      top: 30%;
+      right: 8%;
+    }
+
+    .note-2 {
+      top: 60%;
+      left: 2%;
+    }
+
+    /* CTA BUTTONS */
+    .cta-buttons {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+
+    .btn {
+      font-family: 'Indie Flower', cursive;
+      font-size: 1.25rem;
+      font-weight: 700;
+      padding: 0.9rem 2rem;
+      border: 3px solid var(--ink);
+      background: var(--yellow);
+      color: var(--ink);
+      text-decoration: none;
+      position: relative;
+      transform: rotate(-1deg);
+      transition: all 0.2s;
+      box-shadow: 4px 4px 0 var(--ink);
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      transform: rotate(0deg) translateY(-3px);
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+
+    .btn:active {
+      transform: rotate(0deg) translateY(1px);
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .btn-secondary {
+      background: white;
+      border-color: var(--blue-pen);
+      color: var(--blue-pen);
+      box-shadow: 4px 4px 0 var(--blue-pen);
+    }
+
+    .btn-secondary:hover {
+      box-shadow: 6px 6px 0 var(--blue-pen);
+    }
+
+    .btn-secondary:active {
+      box-shadow: 2px 2px 0 var(--blue-pen);
+    }
+
+    .btn-download {
+      background: var(--purple);
+      color: white;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .btn-download:hover {
+      background: var(--pink);
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+
+    .btn-download:active {
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    /* NEWS BADGE */
+    .news-badge {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.5rem 1rem;
+      background: var(--pink);
+      color: white;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: 2px solid var(--ink);
+      border-radius: 6px;
+      box-shadow: 3px 3px 0 var(--ink);
+      transition: all 0.2s;
+    }
+
+    .news-badge:hover {
+      transform: translateY(-2px);
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .news-badge::before {
+      content: '📰 ';
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 4rem 0;
+      position: relative;
+    }
+
+    .section-header {
+      margin-bottom: 3rem;
+      position: relative;
+    }
+
+    .section-title {
+      font-family: 'Caveat', cursive;
+      font-size: clamp(2.5rem, 5vw, 3.8rem);
+      font-weight: 700;
+      color: var(--ink);
+      position: relative;
+      display: inline-block;
+      padding-bottom: 0.5rem;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: -5px;
+      right: -5px;
+      height: 12px;
+      background: var(--orange);
+      z-index: -1;
+      transform: rotate(-0.8deg);
+      opacity: 0.7;
+    }
+
+    .section-subtitle {
+      font-family: 'Reenie Beanie', cursive;
+      font-size: 1.5rem;
+      color: var(--ink-fade);
+      margin-top: 0.5rem;
+      transform: rotate(-1deg);
+      display: inline-block;
+    }
+
+    /* EXPERIENCE CARDS */
+    .experience-grid {
+      display: grid;
+      gap: 2.5rem;
+    }
+
+    .exp-card {
+      background: white;
+      border: 3px solid var(--ink);
+      padding: 2rem;
+      position: relative;
+      transform: rotate(-0.5deg);
+      box-shadow: 6px 6px 0 var(--shadow);
+      transition: all 0.3s;
+    }
+
+    .exp-card:hover {
+      transform: rotate(0deg) translateY(-5px);
+      box-shadow: 10px 10px 0 var(--shadow);
+    }
+
+    .exp-card::before {
+      content: '';
+      position: absolute;
+      top: -15px;
+      right: 20px;
+      width: 60px;
+      height: 30px;
+      background: var(--yellow);
+      border: 2px solid var(--ink);
+      transform: rotate(3deg);
+      box-shadow: 2px 2px 0 var(--shadow);
+    }
+
+    .exp-title {
+      font-family: 'Caveat', cursive;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+      position: relative;
+    }
+
+    .exp-company {
+      font-family: 'Indie Flower', cursive;
+      font-size: 1.3rem;
+      color: var(--blue-pen);
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .exp-date {
+      font-size: 1rem;
+      color: var(--ink-fade);
+      margin-bottom: 1rem;
+      font-style: italic;
+    }
+
+    .exp-description {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: var(--ink-soft);
+      margin-bottom: 1rem;
+    }
+
+    .exp-highlights {
+      list-style: none;
+      margin-top: 1rem;
+    }
+
+    .exp-highlights li {
+      padding-left: 2rem;
+      margin-bottom: 0.8rem;
+      position: relative;
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+
+    .exp-highlights li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--red-pen);
+      font-weight: 700;
+      font-size: 1.3rem;
+    }
+
+    /* HAND-DRAWN BOXES */
+    .hand-box {
+      border: 3px solid var(--ink);
+      padding: 1.5rem;
+      position: relative;
+      background: rgba(255, 214, 10, 0.08);
+      transform: rotate(-0.3deg);
+    }
+
+    .hand-box::before {
+      content: '★';
+      position: absolute;
+      top: -15px;
+      left: 20px;
+      font-size: 2rem;
+      color: var(--red-pen);
+    }
+
+    /* SKILLS GRID */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .skill-category {
+      background: white;
+      border: 3px solid var(--ink);
+      padding: 1.8rem;
+      position: relative;
+      transform: rotate(0.5deg);
+      box-shadow: 5px 5px 0 var(--shadow);
+    }
+
+    .skill-category:nth-child(even) {
+      transform: rotate(-0.5deg);
+    }
+
+    .skill-category-title {
+      font-family: 'Caveat', cursive;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 1rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    .skill-category-title::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: var(--pink);
+      z-index: -1;
+      transform: rotate(-1deg);
+      opacity: 0.6;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .skill-tag {
+      font-family: 'Patrick Hand', cursive;
+      font-size: 1rem;
+      padding: 0.4rem 0.9rem;
+      background: var(--paper);
+      border: 2px solid var(--ink);
+      color: var(--ink);
+      transform: rotate(-1deg);
+      transition: all 0.2s;
+    }
+
+    .skill-tag:hover {
+      transform: rotate(2deg) scale(1.05);
+      background: var(--yellow);
+    }
+
+    /* GAME SECTION */
+    .game-container {
+      background: #0d0d14;
+      border: 4px solid var(--cyan);
+      padding: 2rem;
+      position: relative;
+      transform: rotate(-0.5deg);
+      box-shadow: 8px 8px 0 var(--shadow);
+    }
+
+    .game-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .game-title {
+      font-family: 'Caveat', cursive;
+      font-size: 2.2rem;
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    .game-stats {
+      display: flex;
+      gap: 2rem;
+      font-family: 'Courier New', monospace;
+      color: var(--cyan);
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    #gameCanvas {
+      display: block;
+      width: 100%;
+      max-width: 700px;
+      height: 400px;
+      border: 3px solid var(--cyan);
+      background: #0d0d14;
+      margin: 0 auto 1.5rem;
+    }
+
+    .game-controls {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .game-btn {
+      font-family: 'Courier New', monospace;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 0.7rem 1.5rem;
+      background: var(--cyan);
+      color: #0d0d14;
+      border: 3px solid var(--cyan);
+      cursor: pointer;
+      transition: all 0.2s;
+      text-transform: uppercase;
+    }
+
+    .game-btn:hover {
+      background: transparent;
+      color: var(--cyan);
+    }
+
+    /* CONTACT SECTION */
+    .contact-content {
+      background: white;
+      border: 3px solid var(--ink);
+      padding: 2.5rem;
+      max-width: 600px;
+      margin: 0 auto;
+      position: relative;
+      transform: rotate(-0.5deg);
+      box-shadow: 8px 8px 0 var(--shadow);
+    }
+
+    .contact-text {
+      font-size: 1.2rem;
+      line-height: 1.8;
+      color: var(--ink-soft);
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+
+    .email-reveal {
+      text-align: center;
+      margin: 2rem 0;
+    }
+
+    .email-btn {
+      font-family: 'Indie Flower', cursive;
+      font-size: 1.3rem;
+      font-weight: 700;
+      padding: 1rem 2.5rem;
+      background: var(--purple);
+      color: white;
+      border: 3px solid var(--ink);
+      cursor: pointer;
+      transform: rotate(-1deg);
+      box-shadow: 5px 5px 0 var(--ink);
+      transition: all 0.2s;
+    }
+
+    .email-btn:hover {
+      transform: rotate(0deg) translateY(-3px);
+      box-shadow: 7px 7px 0 var(--ink);
+    }
+
+    .email-display {
+      font-family: 'Courier New', monospace;
+      font-size: 1.3rem;
+      color: var(--blue-pen);
+      margin-top: 1.5rem;
+      padding: 1rem;
+      background: rgba(69, 123, 157, 0.1);
+      border: 2px dashed var(--blue-pen);
+      display: none;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 3rem 0 2rem;
+      margin-top: 4rem;
+      border-top: 5px solid var(--yellow);
+      position: relative;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 3rem;
+      text-align: center;
+    }
+
+    .footer-title {
+      font-family: 'Caveat', cursive;
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: var(--yellow);
+    }
+
+    .footer-text {
+      font-size: 1.1rem;
+      margin-bottom: 1.5rem;
+      opacity: 0.9;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .social-link {
+      font-size: 1.2rem;
+      color: var(--cyan);
+      text-decoration: none;
+      transition: all 0.2s;
+      font-weight: 600;
+    }
+
+    .social-link:hover {
+      color: var(--yellow);
+      transform: translateY(-2px);
+    }
+
+    .footer-note {
+      font-family: 'Reenie Beanie', cursive;
+      font-size: 1.4rem;
+      opacity: 0.7;
+      margin-top: 2rem;
+    }
+
+    /* CHATBOT */
+    .chatbot-toggle {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 60px;
+      height: 60px;
+      background: var(--pink);
+      border: 3px solid var(--ink);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: white;
+      box-shadow: 4px 4px 0 var(--shadow);
+      transition: all 0.2s;
+      z-index: 999;
+    }
+
+    .chatbot-toggle:hover {
+      transform: scale(1.1);
+      box-shadow: 6px 6px 0 var(--shadow);
+    }
+
+    .chatbot-window {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 380px;
+      height: 550px;
+      background: white;
+      border: 4px solid var(--ink);
+      box-shadow: 10px 10px 0 var(--shadow);
+      display: none;
+      flex-direction: column;
+      z-index: 1000;
+      transform: rotate(-0.5deg);
+    }
+
+    .chatbot-window.active {
+      display: flex;
+    }
+
+    .chatbot-header {
+      background: var(--pink);
+      padding: 1.2rem;
+      border-bottom: 3px solid var(--ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .chatbot-title {
+      font-family: 'Caveat', cursive;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: white;
+    }
+
+    .chatbot-close {
+      background: white;
+      border: 2px solid var(--ink);
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+
+    .chatbot-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.5rem;
+      background: var(--paper);
+    }
+
+    .chat-message {
+      margin-bottom: 1rem;
+      padding: 0.8rem 1rem;
+      border-radius: 8px;
+      max-width: 84%;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    .chat-message.user {
+      background: var(--blue-pen);
+      color: white;
+      margin-left: auto;
+      border: 2px solid var(--ink);
+      transform: rotate(-0.5deg);
+    }
+
+    .chat-message.bot {
+      background: white;
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      transform: rotate(0.5deg);
+    }
+
+    .chatbot-samples {
+      padding: 0 1.5rem 1rem;
+      background: var(--paper);
+      border-bottom: 2px solid var(--rule-line);
+    }
+
+    .sample-question {
+      display: inline-block;
+      font-size: 0.9rem;
+      padding: 0.4rem 0.8rem;
+      background: var(--yellow);
+      border: 2px solid var(--ink);
+      margin: 0.3rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .sample-question:hover {
+      transform: scale(1.05) rotate(-1deg);
+      background: var(--orange);
+    }
+
+    .chatbot-input-area {
+      display: flex;
+      gap: 0.5rem;
+      padding: 1rem;
+      background: white;
+      border-top: 3px solid var(--ink);
+    }
+
+    .chatbot-input {
+      flex: 1;
+      font-family: 'Patrick Hand', cursive;
+      font-size: 1rem;
+      padding: 0.8rem;
+      border: 2px solid var(--ink);
+      background: var(--paper);
+    }
+
+    .chatbot-send {
+      font-family: 'Indie Flower', cursive;
+      font-weight: 700;
+      padding: 0.8rem 1.5rem;
+      background: var(--pink);
+      color: white;
+      border: 2px solid var(--ink);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .chatbot-send:hover {
+      transform: scale(1.05);
+      background: var(--purple);
+    }
+
+    /* Focus styles for accessibility */
+    .skip-link:focus, a:focus, button:focus {
+      outline: 3px solid var(--blue-pen);
+      outline-offset: 3px;
+    }
+
+    /* ANIMATIONS */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(2deg); }
+    }
+
+    .floating {
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(-2deg); }
+      50% { transform: rotate(2deg); }
+    }
+
+    .wiggle {
+      animation: wiggle 2s ease-in-out infinite;
+    }
+
+    /* SCROLL ANIMATIONS */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-on-scroll {
+      opacity: 0;
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+
+    .animate-on-scroll.animated {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .page-container {
+        padding: 0 1.5rem 2rem 4rem;
+      }
+
+      header nav {
+        padding: 0 1.5rem 0 4rem;
+        flex-direction: row;
+        gap: 1rem;
+      }
+
+      .nav-toggle { display: inline-flex; }
+      .nav-menu { display: none; position: absolute; top: 100%; right: 1.5rem; background: rgba(254,249,243,0.98); border: 2px solid var(--ink); padding: 1rem; border-radius: 8px; flex-direction: column; gap: 0.5rem; }
+      .nav-menu.active { display: flex; }
+
+      .nav-menu {
+        gap: 1rem;
+      }
+
+      body::after {
+        left: 30px;
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .chatbot-window {
+        width: 90%;
+        right: 5%;
+        bottom: 20px;
+      }
+
+      .chatbot-toggle {
+        width: 60px;
+        height: 60px;
+        font-size: 1.6rem;
+      }
+    }
+
+    /* Small phones: reduce left margin, hide decorative elements, simplify header */
+    @media (max-width: 480px) {
+      .page-container { padding: 0 1rem 2rem 1rem; }
+      header { transform: none; padding: 0.6rem 0; }
+      header nav { padding: 0 1rem 0 1rem; }
+      .logo { font-size: 1.8rem; }
+      body::after { left: 12px; width: 2px; opacity: 0.6; }
+      .doodle, .scribble-note { display: none; }
+      .hero-subtitle, .hero-bio { max-width: 100%; padding: 1rem; }
+      .nav-menu { gap: 0.6rem; flex-wrap: wrap; justify-content: center; }
+      .chatbot-window { width: 95%; right: 2.5%; bottom: 12px; }
+      #gameCanvas { height: auto; }
+    }
+
+    /* SCROLL INDICATOR */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--red-pen), var(--pink), var(--purple));
+      z-index: 1001;
+      transition: width 0.1s;
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <header>
+    <nav>
+      <div style="display:flex;align-items:center;gap:0.75rem;">
+        <div class="logo">BS</div>
+        <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" onclick="toggleNav()">Menu</button>
+      </div>
+      <ul class="nav-menu">
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#game">Game</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="page-container">
+    <a class="skip-link" href="#maincontent" style="position:absolute;left:8px;top:8px;z-index:2000;transform:translateY(-100%);">Skip to content</a>
+    <main id="maincontent">
+    <!-- HERO SECTION -->
+    <section class="hero" id="about">
+      <div class="hero-label">— Exploring And Optimizing</div>
+      
+      <h1 class="hero-title">
+        Hey, I'm <span class="name">Budhaditya</span>.<br>
+        I build <span class="tagline">things that matter.</span>
+      </h1>
+
+      <div class="scribble-note note-1 floating">shipped games that<br>people love 🎮</div>
+
+      <p class="hero-subtitle">
+        Third-year student with real-world experience in B2B sales, game development, and startup growth.
+      </p>
+
+      <div class="hero-bio">
+        I started making things that I wanted to use for myself. Some didn't work out. Some did. One of the games surprised me because of huge player engagement and revenue. Another place I was helping raise seed-funding. Well I know this isn't enough but I'm just <strong>understanding and optimizing my way through the learning curve</strong>. Currently a 3rd year student at Christ University, Bangalore while exploring <strong>LLMs, Computational developments</strong> — most likely linguistics, and figuring out how I want to shape my career. <span style="color: var(--red-pen); font-weight: 600;">I did add a chatbot on this website, so try it out.</span>
+      </div>
+
+      <div class="cta-buttons">
+        <a href="#" id="downloadResume" class="btn btn-download">📄 Download Resume</a>
+        <a href="/cdn-cgi/l/email-protection#422037262a23262b363b237170737302252f232b2e6c212d2f" class="btn">Get in touch</a>
+        <a href="#experience" class="btn btn-secondary">View my work</a>
+      </div>
+
+      <svg class="doodle doodle-arrow-1 wiggle" viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="2.5" style="color: var(--red-pen);">
+        <path d="M10 70 Q 60 10, 110 40" stroke-linecap="round"/>
+        <path d="M110 40 L 95 35 M 110 40 L 105 50" stroke-linecap="round"/>
+      </svg>
+
+      <svg class="doodle doodle-star-1 floating" viewBox="0 0 60 60" fill="var(--yellow)" stroke="var(--ink)" stroke-width="2">
+        <path d="M30 5 L35 25 L55 30 L35 35 L30 55 L25 35 L5 30 L25 25 Z"/>
+      </svg>
+    </section>
+
+    <!-- EXPERIENCE SECTION -->
+    <section id="experience">
+      <div class="section-header">
+        <h2 class="section-title">Experience & Projects</h2>
+        <div class="section-subtitle">— stuff I've actually built and shipped</div>
+      </div>
+
+      <div class="experience-grid">
+        <div class="exp-card animate-on-scroll">
+          <h3 class="exp-title">GTM & Partnerships</h3>
+          <div class="exp-company">EarlyJobs</div>
+          <div class="exp-date">Mar 2025 – Jun 2025 • Bangalore, India</div>
+          <p class="exp-description">
+            Part of the team that raised ₹1.2 Cr in seed funding. Focused on strategic partnerships and getting major clients onboard.
+          </p>
+          <ul class="exp-highlights">
+            <li>Onboarded clients including JustDial, Quess Corps, RBL Bank, and YES Bank</li>
+            <li>Contributed to investor relations and fundraising materials</li>
+            <li>Managed B2B inside sales and partnership strategies</li>
+            <li>Drove platform visibility and user engagement</li>
+          </ul>
+          <a href="https://indianstartupnews.com/funding/earlyjobs-secures-rs-12-crore-seed-funding-to-revolutionise-indias-recruitment-ecosystem-9009061" target="_blank" class="news-badge">Featured in News</a>
+        </div>
+
+        <div class="exp-card animate-on-scroll">
+          <h3 class="exp-title">Team Lead / B2B Sales</h3>
+          <div class="exp-company">SurgeHouse</div>
+          <div class="exp-date">Oct 2023 – Oct 2024 • Bengaluru, India</div>
+          <p class="exp-description">
+            Led business growth initiatives and market analysis. Built an AI chatbot that helped engage angel investors to 2nd stage. Focused on lead gen, prospecting, and connecting with investors.
+          </p>
+          <ul class="exp-highlights">
+            <li>Built AI chatbot that helped engage angel investors to 2nd stage</li>
+            <li>Conducted market analysis to identify high-value opportunities</li>
+            <li>Optimized lead generation through data-driven strategies</li>
+            <li>Marketed company benefits to Angel Investors</li>
+          </ul>
+        </div>
+
+        <div class="exp-card animate-on-scroll">
+          <h3 class="exp-title">Game Developer & Marketing Head</h3>
+          <div class="exp-company">Multiple Game Studios (Roblox)</div>
+          <div class="exp-date">Feb 2020 – Jan 2024 • San Francisco, California</div>
+          <p class="exp-description">
+            Designed 3D assets and environments for games based on Attack on Titan, Snowpiercer, One Piece, and more. Worked on projects that hit $10K+ revenue in first week.
+          </p>
+          <ul class="exp-highlights">
+            <li>Created weaponry, 3D clothing, and game environments</li>
+            <li>Led projects that became top engagement games in Q1</li>
+            <li>Collaborated with investors and stakeholders for game rights</li>
+            <li>Optimized 3D assets contributing to millions of visits</li>
+          </ul>
+        </div>
+
+        <div class="exp-card animate-on-scroll">
+          <h3 class="exp-title">Sales & Business Development</h3>
+          <div class="exp-company">Cook & Klean</div>
+          <div class="exp-date">Feb 2025 – Mar 2025 • Bangalore, India</div>
+          <p class="exp-description">
+            Short but intense stint in B2B sales. Led outreach, customer acquisition, and worked closely with marketing on conversions.
+          </p>
+          <ul class="exp-highlights">
+            <li>Led lead generation and customer outreach initiatives</li>
+            <li>Collaborated with marketing team on conversion optimization</li>
+            <li>Analyzed sales data to identify trends and improve engagement</li>
+            <li>Gained hands-on CRM and sales strategy experience</li>
+          </ul>
+        </div>
+
+        <div class="exp-card animate-on-scroll">
+          <h3 class="exp-title">Special Ed Intern</h3>
+          <div class="exp-company">Cohesive Minds for Mental Health Foundation</div>
+          <div class="exp-date">May 2024 – Jul 2024 • Surat, India</div>
+          <p class="exp-description">
+            Built curriculum for kids with learning disabilities and ADHD. Organized events, secured sponsorships, and contributed to NGO formation.
+          </p>
+          <ul class="exp-highlights">
+            <li>Designed 6-month curriculum for children with learning disabilities</li>
+            <li>Organized seminars with psychologists and awareness webinars</li>
+            <li>Secured ₹90K title sponsorship for flagship event</li>
+            <li>Contributed to overall NGO formation and development</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="scribble-note note-2 floating">shipped > perfect 📦</div>
+    </section>
+    </main>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills">
+      <div class="section-header">
+        <h2 class="section-title">Skills & Tools</h2>
+        <div class="section-subtitle">— what I actually know how to use</div>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-category">
+          <h3 class="skill-category-title">Business & Sales</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">B2B Sales</span>
+            <span class="skill-tag">Lead Generation</span>
+            <span class="skill-tag">Prospecting</span>
+            <span class="skill-tag">Cold Calling</span>
+            <span class="skill-tag">CRM</span>
+            <span class="skill-tag">Partnerships</span>
+          </div>
+        </div>
+
+        <div class="skill-category">
+          <h3 class="skill-category-title">Product & Marketing</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">GTM Strategy</span>
+            <span class="skill-tag">Market Research</span>
+            <span class="skill-tag">Customer Acquisition</span>
+            <span class="skill-tag">Storytelling</span>
+            <span class="skill-tag">Event Planning</span>
+          </div>
+        </div>
+
+        <div class="skill-category">
+          <h3 class="skill-category-title">Technical</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">3D Modeling</span>
+            <span class="skill-tag">Game Development</span>
+            <span class="skill-tag">Full-stack Dev</span>
+            <span class="skill-tag">LLMs</span>
+            <span class="skill-tag">Data Analysis</span>
+          </div>
+        </div>
+
+        <div class="skill-category">
+          <h3 class="skill-category-title">Leadership & Soft Skills</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Team Leadership</span>
+            <span class="skill-tag">Communication</span>
+            <span class="skill-tag">Public Speaking</span>
+            <span class="skill-tag">Problem Solving</span>
+            <span class="skill-tag">Project Management</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAME SECTION -->
+    <section id="game">
+      <div class="section-header">
+        <h2 class="section-title">Try This Mini Game</h2>
+        <div class="section-subtitle">— I built this for fun (click to shoot!)</div>
+      </div>
+
+      <div class="game-container">
+        <div class="game-header">
+          <div class="game-title">SPACE SHOOTER</div>
+          <div class="game-stats">
+            <div>SCORE: <span id="score">0</span></div>
+            <div>LIVES: <span id="lives">3</span></div>
+          </div>
+        </div>
+
+        <canvas id="gameCanvas"></canvas>
+
+        <div class="game-controls">
+          <button class="game-btn" onclick="startGame()">START</button>
+          <button class="game-btn" onclick="pauseGame()">PAUSE</button>
+          <button class="game-btn" onclick="resetGame()">RESET</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact">
+      <div class="section-header">
+        <h2 class="section-title">Let's Connect</h2>
+        <div class="section-subtitle">— hit me up if you want to build something cool</div>
+      </div>
+
+      <div class="contact-content">
+        <p class="contact-text">
+          I'm always open to interesting conversations, project collaborations, or opportunities where I can contribute and learn. Whether it's about games, startups, LLMs, or just wanting to chat — feel free to reach out!
+        </p>
+
+        <div class="email-reveal">
+          <button class="email-btn" onclick="revealEmail()">📧 Reveal Email</button>
+          <div class="email-display" id="emailDisplay"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-title">Budhaditya Sanyal</div>
+      <div class="footer-text">
+        Building, shipping, and learning. Always.
+      </div>
+      <div class="social-links">
+        <a href="https://www.linkedin.com/in/budhaditya-sanyal-52ba1a244/" class="social-link" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <div class="footer-note">
+        Made with some inspiration from books I read — This portfolio is handcrafted, not templated
+      </div>
+    </div>
+  </footer>
+
+  <!-- CHATBOT TOGGLE -->
+  <div class="chatbot-toggle" id="chatToggle" onclick="toggleChat()" role="button" aria-label="Open chat" title="Chat">💬</div>
+
+  <!-- CHATBOT WINDOW -->
+  <div class="chatbot-window" id="chatWindow">
+    <div class="chatbot-header">
+      <div class="chatbot-title">Ask Me Anything!</div>
+      <div class="chatbot-close" onclick="toggleChat()">✕</div>
+    </div>
+
+    <div class="chatbot-samples" id="chatSamples">
+      <div class="sample-question" onclick="askQuestion(this.textContent)">Who are you?</div>
+      <div class="sample-question" onclick="askQuestion(this.textContent)">What games have you made?</div>
+      <div class="sample-question" onclick="askQuestion(this.textContent)">What have you built?</div>
+      <div class="sample-question" onclick="askQuestion(this.textContent)">Where do you study?</div>
+    </div>
+
+    <div class="chatbot-messages" id="chatMessages">
+      <div class="chat-message bot">
+        Hey! 👋 I'm Budhaditya's virtual assistant. Ask me anything about his work, skills, or experience!
+      </div>
+    </div>
+
+    <div class="chatbot-input-area">
+      <input 
+        type="text" 
+        class="chatbot-input" 
+        id="chatInput" 
+        placeholder="Type your question..."
+        onkeypress="if(event.key==='Enter') sendMessage()"
+      >
+      <button class="chatbot-send" onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    /* Analytics placeholder: replace with your analytics snippet (consent-first) */
+    // (function(){ console.log('analytics-placeholder'); })();
+    // SCROLL PROGRESS
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+      const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrollPercent = (scrollTop / scrollHeight) * 100;
+      document.getElementById('scrollProgress').style.width = scrollPercent + '%';
+    });
+
+    // SMOOTH SCROLL
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // EMAIL REVEAL
+    function revealEmail() {
+      const emailDisplay = document.getElementById('emailDisplay');
+      emailDisplay.textContent = 'budhaditya3211@gmail.com'; // Replace with real email
+      emailDisplay.style.display = 'block';
+    }
+
+    // CHATBOT
+    const chatKnowledge = [
+      // Specific answer for game-related questions (checked first)
+      {
+        patterns: [/what.*games/i, /which games/i, /what games have you made/i, /what.*games.*made/i, /games have you made/i],
+        reply: "I worked on Roblox games — creating 3D assets, environments, and marketing. Notable projects were based on Attack on Titan, Snowpiercer, and One Piece; some titles reached $10K+ revenue in their first week."
+      },
+      {
+        patterns: [/who (are|is).*you/i, /tell me about (you|yourself)/i, /what.*your name/i],
+        reply: "I'm Budhaditya Sanyal - a third-year BA English Honours student at Christ University, Bengaluru. I work on product, GTM, B2B sales, and game development!"
+      },
+      {
+        patterns: [/where.*study/i, /college|university/i],
+        reply: "I study at Christ University, Bengaluru. Third year, BA English Honours."
+      },
+      {
+        patterns: [/what.*(built|made|created|done)/i, /projects|work|experience/i],
+        reply: "I've worked at EarlyJobs (helped raise ₹1.2 Cr seed funding), SurgeHouse (B2B sales lead), Roblox game studios (designed assets for Attack on Titan, One Piece games), Cook & Klean, and an NGO. Check the Experience section!"
+      },
+      {
+        patterns: [/game/i, /roblox/i],
+        reply: "I worked on Roblox games based on Attack on Titan, Snowpiercer, and One Piece. Some projects hit $10K+ revenue in the first week!"
+      },
+      {
+        patterns: [/earlyjobs|funding|seed/i],
+        reply: "At EarlyJobs, I was part of the team that raised ₹1.2 Cr in seed funding. Onboarded clients like JustDial, Quess Corps, RBL Bank, and YES Bank!"
+      },
+      {
+        patterns: [/surgehouse/i],
+        reply: "At SurgeHouse, I led B2B sales, conducted market analysis, and marketed to Angel Investors. Focused on lead gen and growth initiatives."
+      },
+      {
+        patterns: [/skill/i, /tech|technology/i, /what.*know/i],
+        reply: "I work with B2B sales, GTM strategy, 3D modeling, game dev, full-stack development (React, Node.js), and exploring LLMs!"
+      },
+      {
+        patterns: [/contact|email|reach/i],
+        reply: "Hit the 'Reveal Email' button in the Contact section! You can also find me on LinkedIn."
+      },
+      {
+        patterns: [/llm|language model|ai/i],
+        reply: "I'm currently exploring LLMs and computational linguistics. Super fascinated by how AI can be used to build helpful tools!"
+      },
+      {
+        patterns: [/hire|opportunity|job/i],
+        reply: "I'm open to opportunities in product development, GTM/growth roles, B2B sales, or game dev. Let's chat!"
+      }
+    ];
+
+    function toggleChat() {
+      const chatWindow = document.getElementById('chatWindow');
+      const chatToggle = document.getElementById('chatToggle');
+      chatWindow.classList.toggle('active');
+      if (chatWindow.classList.contains('active')) {
+        document.getElementById('chatInput').focus();
+      }
+    }
+
+    // NAV TOGGLE
+    function toggleNav() {
+      const nav = document.querySelector('.nav-menu');
+      const btn = document.getElementById('navToggle');
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!expanded));
+      nav.classList.toggle('active');
+    }
+
+    function askQuestion(question) {
+      document.getElementById('chatInput').value = question;
+      sendMessage();
+    }
+
+    function sendMessage() {
+      const input = document.getElementById('chatInput');
+      const message = input.value.trim();
+      
+      if (!message) return;
+
+      addMessage('user', message);
+      input.value = '';
+
+      setTimeout(() => {
+        const reply = getReply(message);
+        addMessage('bot', reply);
+      }, 500);
+    }
+
+    function addMessage(type, text) {
+      const messagesDiv = document.getElementById('chatMessages');
+      const messageDiv = document.createElement('div');
+      messageDiv.className = `chat-message ${type}`;
+      messageDiv.textContent = text;
+      messagesDiv.appendChild(messageDiv);
+      messagesDiv.scrollTop = messagesDiv.scrollHeight;
+    }
+
+    function getReply(message) {
+      for (const item of chatKnowledge) {
+        for (const pattern of item.patterns) {
+          if (pattern.test(message)) {
+            return item.reply;
+          }
+        }
+      }
+
+      // Fallback responses
+      if (/hello|hi|hey/i.test(message)) {
+        return "Hey there! 👋 What would you like to know about Budhaditya?";
+      }
+
+      return "Hmm, I'm not sure about that one. Try asking: Who are you? What have you built? What are your skills?";
+    }
+
+    // GAME LOGIC
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+
+    // Responsive canvas: preserve aspect ratio and scale for devicePixelRatio (crisp on retina)
+    function resizeCanvas() {
+      const container = document.querySelector('.game-container');
+      const maxWidth = Math.min(container.clientWidth || window.innerWidth - 40, 700);
+      const cssWidth = Math.max(240, Math.floor(maxWidth));
+      const cssHeight = Math.round(cssWidth * 400 / 700);
+      const ratio = window.devicePixelRatio || 1;
+
+      canvas.style.width = cssWidth + 'px';
+      canvas.style.height = cssHeight + 'px';
+      canvas.width = Math.floor(cssWidth * ratio);
+      canvas.height = Math.floor(cssHeight * ratio);
+      // reset transform so drawing operations use CSS pixel coordinates
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    }
+    window.addEventListener('load', resizeCanvas);
+    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('orientationchange', resizeCanvas);
+    resizeCanvas();
+
+    let gameState = {
+      running: false,
+      paused: false,
+      score: 0,
+      lives: 3,
+      enemies: [],
+      bullets: [],
+      particles: [],
+      enemySpawnRate: 60,
+      frameCount: 0
+    };
+
+    class Enemy {
+      constructor() {
+        this.x = Math.random() * (canvas.width - 30);
+        this.y = -30;
+        this.width = 30;
+        this.height = 30;
+        this.speed = 1 + Math.random() * 2;
+        this.color = Math.random() > 0.5 ? '#ff006e' : '#06ffa5';
+      }
+
+      update() {
+        this.y += this.speed;
+      }
+
+      draw() {
+        ctx.save();
+        ctx.shadowBlur = 20;
+        ctx.shadowColor = this.color;
+        ctx.fillStyle = this.color;
+        ctx.fillRect(this.x, this.y, this.width, this.height);
+        ctx.globalAlpha = 0.5;
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(this.x + 10, this.y + 10, 10, 10);
+        ctx.restore();
+      }
+
+      isOffScreen() {
+        return this.y > canvas.height;
+      }
+    }
+
+    class Bullet {
+      constructor(x, y) {
+        this.x = x;
+        this.y = y;
+        this.width = 4;
+        this.height = 15;
+        this.speed = 8;
+        this.color = '#06ffa5';
+      }
+
+      update() {
+        this.y -= this.speed;
+      }
+
+      draw() {
+        ctx.save();
+        ctx.shadowBlur = 15;
+        ctx.shadowColor = this.color;
+        ctx.fillStyle = this.color;
+        ctx.fillRect(this.x - 2, this.y, 4, 15);
+        ctx.restore();
+      }
+
+      isOffScreen() {
+        return this.y < -20;
+      }
+    }
+
+    class Particle {
+      constructor(x, y, color) {
+        this.x = x;
+        this.y = y;
+        this.vx = (Math.random() - 0.5) * 8;
+        this.vy = (Math.random() - 0.5) * 8;
+        this.size = Math.random() * 4 + 2;
+        this.color = color;
+        this.life = 1;
+        this.decay = Math.random() * 0.02 + 0.02;
+      }
+
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        this.life -= this.decay;
+        this.vy += 0.2;
+      }
+
+      draw() {
+        ctx.save();
+        ctx.globalAlpha = this.life;
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = this.color;
+        ctx.fillStyle = this.color;
+        ctx.fillRect(this.x, this.y, this.size, this.size);
+        ctx.restore();
+      }
+
+      isDead() {
+        return this.life <= 0;
+      }
+    }
+
+    function spawnEnemy() {
+      gameState.enemies.push(new Enemy());
+    }
+
+    function shootBullet(x) {
+      gameState.bullets.push(new Bullet(x, canvas.height - 20));
+    }
+
+    function createExplosion(x, y, color) {
+      for (let i = 0; i < 15; i++) {
+        gameState.particles.push(new Particle(x, y, color));
+      }
+    }
+
+    function checkCollisions() {
+      for (let i = gameState.bullets.length - 1; i >= 0; i--) {
+        const bullet = gameState.bullets[i];
+        for (let j = gameState.enemies.length - 1; j >= 0; j--) {
+          const enemy = gameState.enemies[j];
+          if (bullet.x > enemy.x && bullet.x < enemy.x + enemy.width &&
+              bullet.y > enemy.y && bullet.y < enemy.y + enemy.height) {
+            createExplosion(enemy.x + 15, enemy.y + 15, enemy.color);
+            gameState.enemies.splice(j, 1);
+            gameState.bullets.splice(i, 1);
+            gameState.score += 10;
+            document.getElementById('score').textContent = gameState.score;
+            break;
+          }
+        }
+      }
+    }
+
+    function updateGame() {
+      if (!gameState.running || gameState.paused) return;
+
+      gameState.frameCount++;
+
+      if (gameState.frameCount % gameState.enemySpawnRate === 0) {
+        spawnEnemy();
+        if (gameState.enemySpawnRate > 30) gameState.enemySpawnRate--;
+      }
+
+      for (let i = gameState.enemies.length - 1; i >= 0; i--) {
+        gameState.enemies[i].update();
+        if (gameState.enemies[i].isOffScreen()) {
+          gameState.enemies.splice(i, 1);
+          gameState.lives--;
+          document.getElementById('lives').textContent = gameState.lives;
+          if (gameState.lives <= 0) {
+            alert('Game Over! Final Score: ' + gameState.score);
+            resetGame();
+          }
+        }
+      }
+
+      for (let i = gameState.bullets.length - 1; i >= 0; i--) {
+        gameState.bullets[i].update();
+        if (gameState.bullets[i].isOffScreen()) {
+          gameState.bullets.splice(i, 1);
+        }
+      }
+
+      for (let i = gameState.particles.length - 1; i >= 0; i--) {
+        gameState.particles[i].update();
+        if (gameState.particles[i].isDead()) {
+          gameState.particles.splice(i, 1);
+        }
+      }
+
+      checkCollisions();
+    }
+
+    function drawGame() {
+      ctx.fillStyle = 'rgba(5, 5, 20, 0.3)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.strokeStyle = 'rgba(6, 255, 165, 0.05)';
+      ctx.lineWidth = 1;
+      
+      for (let i = 0; i < canvas.width; i += 30) {
+        ctx.beginPath();
+        ctx.moveTo(i, 0);
+        ctx.lineTo(i, canvas.height);
+        ctx.stroke();
+      }
+
+      for (let i = 0; i < canvas.height; i += 30) {
+        ctx.beginPath();
+        ctx.moveTo(0, i);
+        ctx.lineTo(canvas.width, i);
+        ctx.stroke();
+      }
+
+      gameState.particles.forEach(p => p.draw());
+      gameState.enemies.forEach(e => e.draw());
+      gameState.bullets.forEach(b => b.draw());
+
+      const shipX = canvas.width / 2;
+      const shipY = canvas.height - 30;
+      
+      ctx.save();
+      ctx.shadowBlur = 20;
+      ctx.shadowColor = '#06ffa5';
+      ctx.fillStyle = '#06ffa5';
+      ctx.beginPath();
+      ctx.moveTo(shipX, shipY - 15);
+      ctx.lineTo(shipX - 15, shipY + 15);
+      ctx.lineTo(shipX + 15, shipY + 15);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+
+      if (gameState.paused) {
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.7)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#06ffa5';
+        ctx.font = 'bold 40px monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('PAUSED', canvas.width / 2, canvas.height / 2);
+      }
+    }
+
+    function gameLoop() {
+      updateGame();
+      drawGame();
+      requestAnimationFrame(gameLoop);
+    }
+
+    function startGame() {
+      if (!gameState.running) {
+        gameState.running = true;
+        gameState.paused = false;
+        gameLoop();
+      } else {
+        gameState.paused = false;
+      }
+    }
+
+    function pauseGame() {
+      gameState.paused = !gameState.paused;
+    }
+
+    function resetGame() {
+      gameState = {
+        running: true,
+        paused: false,
+        score: 0,
+        lives: 3,
+        enemies: [],
+        bullets: [],
+        particles: [],
+        enemySpawnRate: 60,
+        frameCount: 0
+      };
+      document.getElementById('score').textContent = '0';
+      document.getElementById('lives').textContent = '3';
+      ctx.fillStyle = '#0d0d14';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    }
+
+    canvas.addEventListener('click', (e) => {
+      if (gameState.running && !gameState.paused) {
+        const rect = canvas.getBoundingClientRect();
+        shootBullet(e.clientX - rect.left);
+      }
+    });
+
+    // Initialize game canvas
+    ctx.fillStyle = '#0d0d14';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#06ffa5';
+    ctx.font = 'bold 20px monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText('Click START to begin!', canvas.width / 2, canvas.height / 2);
+
+    // SCROLL ANIMATIONS
+    const animateOnScroll = () => {
+      const elements = document.querySelectorAll('.animate-on-scroll');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('animated');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      });
+
+      elements.forEach(el => observer.observe(el));
+    };
+
+    // Initialize scroll animations
+    animateOnScroll();
+
+    // RESUME DOWNLOAD
+    document.getElementById('downloadResume').addEventListener('click', function(e) {
+      e.preventDefault();
+      
+      // Create a temporary link
+      const link = document.createElement('a');
+      link.href = 'Budhaditya_Resume___Final_Update_.pdf';
+      link.download = 'Budhaditya_Sanyal_Resume.pdf';
+      
+      // Trigger download
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      
+      // Show confirmation
+      alert('📄 Resume download started! Check your downloads folder.');
+    });
+  </script>
+</body>
+</html>
